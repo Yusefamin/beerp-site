@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BeERP live till</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Riyal Sign';src:url(/_blob/aa57810588f5cdebd717ae5313ec2d82) format('woff');font-weight:100 900;unicode-range:U+20C1}body{margin:0}.tapdot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(1,42,49,.3);border:2px solid #FFFFFF;box-sizing:border-box;box-shadow:0 2px 10px rgba(1,42,49,.35);z-index:6;pointer-events:none;transition:transform .3s cubic-bezier(.4,.1,.2,1),opacity .25s}.tapdot i{position:absolute;inset:-2px;border-radius:50%}@keyframes tapA{0%{box-shadow:0 0 0 0 rgba(1,98,114,.55)}100%{box-shadow:0 0 0 22px rgba(1,98,114,0)}}@keyframes tapB{0%{box-shadow:0 0 0 0 rgba(1,98,114,.55)}100%{box-shadow:0 0 0 22px rgba(1,98,114,0)}}.tapdot.p0 i{animation:tapA .42s ease-out}.tapdot.p1 i{animation:tapB .42s ease-out}.dk{color-scheme:dark;--bg:#0B1719;--card:#132629;--line:#263C41;--fill:#1E3438;--track:#050D0F;--btn:#0B7384;--rbtn:#C4362A;--gdot:#3CCB7F;--adot:#FDB022;--surf:#0F3841;--mint:#12424A;--sel:#143439;--abg:#33270C;--redbg:#3B1916;--gbg:#0D3423;--bbg:#12294A;--ink:#F1F5F6;--muted:#A6B7BC;--pri:#7FD6D9;--redt:#FDA29B;--ambt:#FEC84B;--grnt:#75E0A7;--blut:#84CAFF;--onmint:#D4EEF0;--dis:#93A6AC;--onbtn:#D4EEF0;--prib:#3FA9B2;--redb:#F97066;--ambb:#C68A1D;--bd2:#5D757C;--redl:#7A2E26;--grnl:#1F5C40;--ambl:#93701F;--bar:#2A6C75;--t1:#3A2C17;--t2:#3D2720;--t3:#37311A;--t4:#1A2C3F;--t5:#332C22;--t6:#322A26;--t7:#26343A;--scrim:rgba(0,0,0,.62);--tag:rgba(11,23,25,.88);--m1:#14282D;--m2:#2B4A53;--m3:#1C343B}.lay{position:absolute;inset:0}
+.lay.in{z-index:2}.lay.out{z-index:1;pointer-events:none}
+@keyframes mvUp{from{transform:translateY(100%)}}
+@keyframes mvDown{to{transform:translateY(100%)}}
+@keyframes mvFade{from{opacity:0}}
+@keyframes mvGone{to{opacity:0}}
+@keyframes mvRise{from{transform:translateY(18px)}}
+@keyframes mvSide{from{transform:translateX(var(--d,22px))}}
+.lay.open section[role=dialog]{animation:mvUp .38s cubic-bezier(.22,.9,.3,1)}
+.lay.open div:has(+section[role=dialog]){animation:mvFade .3s ease-out}
+.lay.out.close{z-index:3}
+.lay.out.close div:has(>section[role=dialog]){background:transparent!important}
+.lay.out.close section[role=dialog]{animation:mvDown .3s cubic-bezier(.5,0,.8,.4) forwards}
+.lay.out.close div:has(+section[role=dialog]){animation:mvGone .3s ease-in forwards}
+.lay.out.close div:has(+div+section[role=dialog]){visibility:hidden}
+.lay.in.swap{animation:mvFade .2s ease-out}
+.lay.in.swap section[role=dialog]{animation:mvRise .32s cubic-bezier(.22,.9,.3,1)}
+.lay.in.tab{animation:mvFade .24s ease-out}
+.lay.in.tab main{animation:mvSide .34s cubic-bezier(.22,.9,.3,1)}
+.pv a,.pv button,.pv label,.pv summary,.pv article{-webkit-tap-highlight-color:transparent}@media (prefers-reduced-motion:reduce){.lay,.lay *{animation-duration:.01ms!important}}</style>
+</helmet>
+<div class="{{ cls }}" onClickCapture="{{ tap }}" style="--d:{{ side }};width:390px;height:844px;position:relative;overflow:hidden;background:#012A31;font-family:'IBM Plex Sans Arabic','Riyal Sign',system-ui,sans-serif">
+<sc-if value="{{ on.AddClient }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.AddClient }}"><dc-import name="AddClient" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.CancelConfirm }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.CancelConfirm }}"><dc-import name="CancelConfirm" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.CardWaiting }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.CardWaiting }}"><dc-import name="CardWaiting" ar="{{ ar }}" dark="{{ dark }}" sx="{{ sx }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.CashPay }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.CashPay }}"><dc-import name="CashPay" ar="{{ ar }}" dark="{{ dark }}" cust="{{ cust }}" disc="{{ disc }}" sx="{{ sx }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.CloseShift }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.CloseShift }}"><dc-import name="CloseShift" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.CloseShiftTotal }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.CloseShiftTotal }}"><dc-import name="CloseShiftTotal" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Contact }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Contact }}"><dc-import name="Contact" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Customer }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Customer }}"><dc-import name="Customer" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Device }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Device }}"><dc-import name="Device" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.DiscountLocked }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.DiscountLocked }}"><dc-import name="DiscountLocked" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Done }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Done }}"><dc-import name="Done" ar="{{ ar }}" dark="{{ dark }}" sx="{{ sx }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Invoice }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Invoice }}"><dc-import name="Invoice" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Invoices }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Invoices }}"><dc-import name="Invoices" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.InvoicesDate }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.InvoicesDate }}"><dc-import name="InvoicesDate" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.LogoutConfirm }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.LogoutConfirm }}"><dc-import name="LogoutConfirm" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Pin }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Pin }}"><dc-import name="Pin" ar="{{ ar }}" dark="{{ dark }}" pin="{{ pin }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Methods }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Methods }}"><dc-import name="Methods" ar="{{ ar }}" dark="{{ dark }}" cust="{{ cust }}" disc="{{ disc }}" sx="{{ sx }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.More }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.More }}"><dc-import name="More" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.MoveDamaged }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.MoveDamaged }}"><dc-import name="MoveDamaged" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.MoveIssue }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.MoveIssue }}"><dc-import name="MoveIssue" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.MoveReceive }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.MoveReceive }}"><dc-import name="MoveReceive" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.MovementDetail }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.MovementDetail }}"><dc-import name="MovementDetail" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.MovementReverse }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.MovementReverse }}"><dc-import name="MovementReverse" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.MovementType }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.MovementType }}"><dc-import name="MovementType" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Movements }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Movements }}"><dc-import name="Movements" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Multi }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Multi }}"><dc-import name="Multi" ar="{{ ar }}" dark="{{ dark }}" cust="{{ cust }}" disc="{{ disc }}" sx="{{ sx }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewItem }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewItem }}"><dc-import name="NewItem" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewItemLeave }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewItemLeave }}"><dc-import name="NewItemLeave" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewItemPhoto }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewItemPhoto }}"><dc-import name="NewItemPhoto" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewItemPhotoAdded }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewItemPhotoAdded }}"><dc-import name="NewItemPhotoAdded" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewMovement }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewMovement }}"><dc-import name="NewMovement" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewPurchase1 }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewPurchase1 }}"><dc-import name="NewPurchase1" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.NewSupplier }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.NewSupplier }}"><dc-import name="NewSupplier" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.OpenShift }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.OpenShift }}"><dc-import name="OpenShift" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.OpenShiftTotal }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.OpenShiftTotal }}"><dc-import name="OpenShiftTotal" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PayCustomer }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PayCustomer }}"><dc-import name="PayCustomer" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PrinterConnected }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PrinterConnected }}"><dc-import name="PrinterConnected" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PrinterLogs }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PrinterLogs }}"><dc-import name="PrinterLogs" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PrinterNone }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PrinterNone }}"><dc-import name="PrinterNone" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PrinterScan }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PrinterScan }}"><dc-import name="PrinterScan" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PrinterTest }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PrinterTest }}"><dc-import name="PrinterTest" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Printers }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Printers }}"><dc-import name="Printers" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Printing }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Printing }}"><dc-import name="Printing" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseDetail }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseDetail }}"><dc-import name="PurchaseDetail" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseDone }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseDone }}"><dc-import name="PurchaseDone" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseItems }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseItems }}"><dc-import name="PurchaseItems" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseLeave }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseLeave }}"><dc-import name="PurchaseLeave" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchasePick }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchasePick }}"><dc-import name="PurchasePick" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseReturn }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseReturn }}"><dc-import name="PurchaseReturn" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseReturns }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseReturns }}"><dc-import name="PurchaseReturns" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseReview }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseReview }}"><dc-import name="PurchaseReview" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseScan }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseScan }}"><dc-import name="PurchaseScan" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseScanMissing }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseScanMissing }}"><dc-import name="PurchaseScanMissing" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchaseScanned }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchaseScanned }}"><dc-import name="PurchaseScanned" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Purchases }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Purchases }}"><dc-import name="Purchases" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.PurchasesDate }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.PurchasesDate }}"><dc-import name="PurchasesDate" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Reports }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Reports }}"><dc-import name="Reports" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsCash }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsCash }}"><dc-import name="ReportsCash" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsCashDate }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsCashDate }}"><dc-import name="ReportsCashDate" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsDate }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsDate }}"><dc-import name="ReportsDate" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsPurch }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsPurch }}"><dc-import name="ReportsPurch" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsPurchDate }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsPurchDate }}"><dc-import name="ReportsPurchDate" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsStock }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsStock }}"><dc-import name="ReportsStock" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReportsStockDate }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReportsStockDate }}"><dc-import name="ReportsStockDate" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Return }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Return }}"><dc-import name="Return" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ReturnDone }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ReturnDone }}"><dc-import name="ReturnDone" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ScanNotFound }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ScanNotFound }}"><dc-import name="ScanNotFound" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Sell }}" hint-placeholder-val="{{ true }}"><div class="{{ lay.Sell }}"><dc-import name="Sell" ar="{{ ar }}" dark="{{ dark }}" taps="{{ taps }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.SellClosed }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.SellClosed }}"><dc-import name="SellClosed" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.SellEmpty }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.SellEmpty }}"><dc-import name="SellEmpty" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.ShiftReport }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.ShiftReport }}"><dc-import name="ShiftReport" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Splash }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Splash }}"><dc-import name="Splash" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Stock }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Stock }}"><dc-import name="Stock" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.StockItem }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.StockItem }}"><dc-import name="StockItem" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.SupervisorPin }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.SupervisorPin }}"><dc-import name="SupervisorPin" ar="{{ ar }}" dark="{{ dark }}" pin="{{ pin }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ on.Terms }}" hint-placeholder-val="{{ false }}"><div class="{{ lay.Terms }}"><dc-import name="Terms" ar="{{ ar }}" dark="{{ dark }}" hint-size="390px,844px"></dc-import></div></sc-if>
+<sc-if value="{{ dotOn }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="{{ dotCls }}" style="transform:{{ dotAt }};opacity:{{ dotOp }}"><i></i></span></sc-if>
+<sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}"><div role="status" dir="{{ dir }}" style="position:absolute;left:24px;right:24px;bottom:104px;z-index:4;padding:14px 18px;border-radius:14px;background:#012A31;color:#FFFFFF;font-size:15px;font-weight:600;text-align:center;box-shadow:0 0 0 1px #0D4C55,0 10px 30px rgba(0,0,0,.35);pointer-events:none">{{ msg }}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const DROP = ["Cancelsale", "إلغاءالبيع"];
+const NAMES = ["AddClient", "CancelConfirm", "CardWaiting", "CashPay", "CloseShift", "CloseShiftTotal", "Contact", "Customer", "Device", "DiscountLocked", "Done", "Invoice", "Invoices", "InvoicesDate", "LogoutConfirm", "Pin", "Methods", "More", "MoveDamaged", "MoveIssue", "MoveReceive", "MovementDetail", "MovementReverse", "MovementType", "Movements", "Multi", "NewItem", "NewItemLeave", "NewItemPhoto", "NewItemPhotoAdded", "NewMovement", "NewPurchase1", "NewSupplier", "OpenShift", "OpenShiftTotal", "PayCustomer", "PrinterConnected", "PrinterLogs", "PrinterNone", "PrinterScan", "PrinterTest", "Printers", "Printing", "PurchaseDetail", "PurchaseDone", "PurchaseItems", "PurchaseLeave", "PurchasePick", "PurchaseReturn", "PurchaseReturns", "PurchaseReview", "PurchaseScan", "PurchaseScanMissing", "PurchaseScanned", "Purchases", "PurchasesDate", "Reports", "ReportsCash", "ReportsCashDate", "ReportsDate", "ReportsPurch", "ReportsPurchDate", "ReportsStock", "ReportsStockDate", "Return", "ReturnDone", "ScanNotFound", "Sell", "SellClosed", "SellEmpty", "ShiftReport", "Splash", "Stock", "StockItem", "SupervisorPin", "Terms"];
+const SHEETS = ["AddClient", "CardWaiting", "CashPay", "CloseShift", "CloseShiftTotal", "Contact", "Customer", "Device", "DiscountLocked", "Done", "Invoice", "InvoicesDate", "Methods", "MoveDamaged", "MoveIssue", "MoveReceive", "MovementDetail", "MovementType", "Multi", "NewItem", "NewItemPhoto", "NewItemPhotoAdded", "NewMovement", "NewPurchase1", "NewSupplier", "OpenShift", "OpenShiftTotal", "PayCustomer", "PrinterConnected", "PrinterLogs", "PrinterNone", "PrinterScan", "PrinterTest", "Printers", "Printing", "PurchaseDetail", "PurchaseDone", "PurchaseItems", "PurchasePick", "PurchaseReturn", "PurchaseReview", "PurchaseScan", "PurchaseScanMissing", "PurchaseScanned", "PurchasesDate", "ReportsCashDate", "ReportsDate", "ReportsPurchDate", "ReportsStockDate", "Return", "ReturnDone", "ScanNotFound", "ShiftReport", "StockItem", "SupervisorPin"];
+const AUTO = {"Splash": ["Pin", 1500], "CardWaiting": ["Printing", 2400], "Printing": ["Done", 3600]};
+const LINK = {"More>Pin": "LogoutConfirm", "Return>Invoices": "ReturnDone", "Methods>Printing": "CardWaiting", "Methods>Discount": "DiscountLocked", "CashPay>Discount": "DiscountLocked", "Multi>Discount": "DiscountLocked", "Invoice>Printing": "!print", "ReturnDone>Printing": "!print", "PrinterLogs>Printing": "!print", "Done>Printing": "!print", "Done>Done": "!share", "PrinterTest>PrinterTest": "!print", "Printing>Printing": "!print", "PrinterScan>PrinterScan": "!search", "More>Splash": "!conn"};
+const SAME = {"MethodsCust": "Methods", "MethodsDisc": "Methods", "CartMore": "Methods", "Cart": "Methods", "SellOpenShift": "OpenShiftTotal"};
+const BTN = {"Sell": {"Scanbarcode": "ScanNotFound", "مسحالباركود": "ScanNotFound"}, "SellEmpty": {"Scanbarcode": "Sell", "مسحالباركود": "Sell"}, "ScanNotFound": {"Searchbyname": "Sell", "البحثبالاسم": "Sell", "Scanagain": "Sell", "المسحمرةأخرى": "Sell"}, "SearchEmpty": {"Clearsearch": "Sell", "مسحالبحث": "Sell"}, "PurchaseItems": {"Scanbarcode": "PurchaseScanMissing", "مسحالباركود": "PurchaseScanMissing"}, "PurchasePick": {"Scanbarcode": "PurchaseItems", "مسحالباركود": "PurchaseItems"}, "Stock": {"Scanbarcode": "StockItem", "مسحالباركود": "StockItem"}, "InvoicesEmpty": {"Clearsearch": "Invoices", "مسحالبحث": "Invoices"}, "NewItem": {"Scanbarcode": "!scan", "مسحالباركود": "!scan"}, "NewItemPhotoAdded": {"Scanbarcode": "!scan", "مسحالباركود": "!scan"}, "Invoice": {"Share": "!share", "مشاركة": "!share"}, "ReturnDone": {"Share": "!share", "مشاركة": "!share"}, "PurchaseDetail": {"Share": "!share", "مشاركة": "!share", "Print": "!print", "طباعة": "!print"}, "PurchaseDone": {"Print": "!print", "طباعة": "!print"}, "MovementDetail": {"Print": "!print", "طباعة": "!print"}, "ShiftReport": {"Printreport": "!print", "طباعةالتقرير": "!print", "Sharereport": "!share", "مشاركةالتقرير": "!share"}, "PrinterLogs": {"Sharelogs": "!share", "مشاركةالسجل": "!share"}, "Device": {"Checkforupdates": "!latest", "التحققمنالتحديثات": "!latest", "Copydetailsforsupport": "!copied", "نسخالتفاصيلللدعم": "!copied"}, "PurchaseReview": {"Attachsupplierinvoicephoto": "!photo", "إرفاقصورةفاتورةالمورد": "!photo"}, "PurchaseReviewSup": {"Attachsupplierinvoicephoto": "!photo", "إرفاقصورةفاتورةالمورد": "!photo"}, "MoveDamaged": {"Addaphoto(optional)": "!photo", "إضافةصورة(اختياري)": "!photo"}, "Printers": {"Setasdefault": "!default", "تعيينكافتراضية": "!default"}, "OpenShiftTotal": {"Use500.00": "!used", "استخدم500.00": "!used"}, "PrinterScan": {"Wi-Fi": "PrinterNone", "وايفاي": "PrinterNone"}};
+const MSG = {"scan": ["Barcode read", "تمت قراءة الباركود"], "share": ["Ready to share", "جاهز للمشاركة"], "print": ["Sent to the printer", "أُرسل إلى الطابعة"], "latest": ["You have the latest version", "لديك أحدث إصدار"], "copied": ["Details copied", "تم نسخ التفاصيل"], "photo": ["Photo added", "تمت إضافة الصورة"], "default": ["Default printer changed", "تم تغيير الطابعة الافتراضية"], "used": ["Opening cash set to 500.00", "تم ضبط نقد البداية على 500.00"], "search": ["Searching for printers", "جارٍ البحث عن طابعات"], "conn": ["Connected to olaya.beerp.sa", "متصل بـ olaya.beerp.sa"]};
+// left to right order of the bottom bar, so a tab slides in from its own side
+const TABS = [/^(Sell|Invoice|Return)/, /^(Purch|NewPurch|NewSupp)/, /^(Stock|Move|NewItem|NewMove)/, /^Reports/, /./];
+const SPOT = [[72, 236], [195, 236], [318, 236], [72, 404], [195, 404], [250, 730], [195, 791], [195, 791]];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scr: 'Sell', ar: !!props.ar, dark: false, open: true, cart: true, cust: false, disc: false, pay: 'card', pin: 0, prev: '', mode: 'cut', dirn: 1, taps: '', dot: null, hits: 0, msg: '' };
+    this.timers = [];
+  }
+  componentDidMount() { if (this.props.onReady) this.props.onReady(this); }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); clearTimeout(this.layT); this.stop(true); }
+  // The sale that plays by itself: tap the products, pay by card, print, start again.
+  // Positions are on the 390 by 844 screen; Arabic mirrors them.
+  play() {
+    if (this.run) return;
+    this.timers.forEach(clearTimeout); this.timers = [];
+    const run = this.run = {}, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), live = () => this.run === run;
+    const move = (x, y) => this.setState({ dot: [this.state.ar && x !== 195 ? 390 - x : x, y] }), press = () => this.setState({ hits: this.state.hits + 1 });
+    const AT = { MK: SPOT[0], BR: SPOT[1], WT: SPOT[2], DT: SPOT[3], CH: SPOT[4] };
+    const loop = async () => {
+      while (live()) {
+        this.show('SellEmpty', { cart: false, cust: false, disc: false, open: true, dark: false, taps: 0 });
+        this.setState({ dot: null }); await wait(900); if (!live()) return;
+        const seq = ['MK', 'BR', 'MK', 'WT', 'DT', 'CH', 'CH', 'CH'];
+        for (let i = 0; i < seq.length; i++) {
+          if (seq[i] !== seq[i - 1]) { move(...AT[seq[i]]); await wait(i ? 330 : 420); if (!live()) return; }
+          press(); if (i) this.setState({ taps: i + 1 }); else this.show('Sell', { cart: true, taps: 1 });
+          await wait(seq[i] === seq[i + 1] ? 230 : 190); if (!live()) return;
+        }
+        await wait(350); if (!live()) return; move(...SPOT[5]); await wait(520); if (!live()) return;
+        press(); await wait(160); if (!live()) return; this.show('Methods'); await wait(1100); if (!live()) return;
+        move(...SPOT[6]); await wait(520); if (!live()) return;
+        press(); await wait(160); if (!live()) return; this.setState({ dot: null }); this.show('CardWaiting');
+        await wait(AUTO.CardWaiting[1] + AUTO.Printing[1] + 2600); if (!live()) return;
+        move(...SPOT[7]); await wait(560); if (!live()) return; press(); await wait(200);
+      }
+    };
+    loop(); if (this.props.onAuto) this.props.onAuto(true);
+  }
+  // full puts the whole sample cart back, so the person can carry on from any point
+  stop(quiet) {
+    if (!this.run) return;
+    this.run = null; if (quiet) return;
+    this.setState({ dot: null, taps: '', cart: this.state.scr !== 'SellEmpty' });
+    if (this.props.onAuto) this.props.onAuto(false);
+  }
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+  auto(scr) {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    const a = AUTO[scr];
+    if (a) this.later(a[1], () => this.show(a[0]));
+  }
+  say(k) { if (k === 'print' && this.state.scr === 'Done' && this.props.onReprint) this.props.onReprint(); this.setState({ msg: k }); clearTimeout(this.msgT); this.msgT = setTimeout(() => this.setState({ msg: '' }), 1900); this.timers.push(this.msgT); }
+  show(to, extra) {
+    const s = Object.assign({}, this.state, extra || {}), from = s.scr;
+    if (to === 'MethodsCust') s.cust = true;
+    if (to === 'MethodsDisc') s.disc = true;
+    to = SAME[to] || to;
+    if (to === 'Sell' && (from === 'CancelConfirm' && s.dropSale || from === 'Done')) { s.cart = false; s.cust = false; s.disc = false; }
+    if (to === 'Sell' && !s.open) to = 'SellClosed';
+    if (to === 'Sell' && !s.cart) to = 'SellEmpty';
+    if (to === 'Methods' && !s.cart) to = 'SellEmpty';
+    if (['Methods', 'CashPay', 'Multi'].includes(to)) s.pay = { Methods: 'card', CashPay: 'cash', Multi: 'multi' }[to];
+    if (['Pin', 'SupervisorPin'].includes(to)) s.pin = 0;
+    delete s.dropSale;
+    const A = SHEETS.includes(from), B = SHEETS.includes(to), T = (n) => TABS.findIndex((x) => x.test(n));
+    if (to !== from) { s.prev = from; s.mode = /^Sell/.test(from) && /^Sell/.test(to) ? 'cut' : A && B ? 'swap' : B ? 'open' : A ? 'close' : 'tab'; s.dirn = T(to) < T(from) ? -1 : 1; }
+    s.scr = to; s.msg = '';
+    clearTimeout(this.layT); this.layT = setTimeout(() => this.setState({ prev: '' }), 420);
+    ['dot', 'hits', 'taps'].forEach((k) => { if (!extra || !(k in extra)) delete s[k]; });
+    this.setState(s); this.auto(to); if (this.props.onScreen) this.props.onScreen(to, s);
+  }
+  go(to) {
+    const from = this.state.scr, x = LINK[from + '>' + to] || to;
+    if (x[0] === '!') return this.say(x.slice(1));
+    const extra = {};
+    if (from.indexOf('OpenShift') === 0 && to === 'Sell') extra.open = true;
+    if (from === 'ShiftReport' && to === 'Pin') { extra.open = false; extra.cart = false; extra.cust = false; extra.disc = false; }
+    this.show(x, extra);
+  }
+  digit(d) {
+    const pin = Math.max(0, Math.min(6, this.state.pin + d));
+    this.setState({ pin });
+    if (pin === 6) this.later(260, () => this.state.scr === 'Pin' ? this.show('Sell') : this.show('MethodsDisc'));
+  }
+  // choosing one of a row of options: the two swap looks
+  pick(b) {
+    const on = (e) => e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true';
+    const was = Array.from(b.parentElement.children).find((e) => e !== b && e.tagName === 'BUTTON' && on(e));
+    if (!was || on(b)) return;
+    ['style', 'aria-pressed', 'aria-selected'].forEach((k) => { const v = b.getAttribute(k), w = was.getAttribute(k); if (w !== null) b.setAttribute(k, w); if (v !== null) was.setAttribute(k, v); });
+    const p = b.lastElementChild, q = was.lastElementChild;
+    if (p && q && !p.textContent && !q.textContent && q.firstElementChild && !p.firstElementChild) { const st = p.getAttribute('style'); p.setAttribute('style', q.getAttribute('style')); q.setAttribute('style', st); p.appendChild(q.firstElementChild); }
+  }
+  tap(e) {
+    const el = e.target && e.target.closest ? e.target : null; if (!el) return;
+    this.stop();
+    const scr = this.state.scr, a = el.closest('a[href]'), b = el.closest('button');
+    const label = (x) => (x.getAttribute('aria-label') || x.textContent || '').replace(/\s+/g, '');
+    if (scr === 'Pin' || scr === 'SupervisorPin') {
+      const k = b || a, d = k && (k.textContent || '').trim();
+      if (k && /^\d$/.test(d)) { e.preventDefault(); e.stopPropagation(); return this.digit(1); }
+      if (b && !d) return this.digit(-1);
+    }
+    if (a) {
+      const m = /([A-Za-z0-9]+)\.dc\.html/.exec(a.getAttribute('href') || ''); if (!m) return;
+      e.preventDefault(); e.stopPropagation();
+      let n = m[1]; const dark = /Dark$/.test(n); n = n.replace(/Dark$/, ''); const ar = /Ar$/.test(n); n = n.replace(/Ar$/, ''); if (n === 'Main') n = 'Pin';
+      if (dark !== this.state.dark || ar !== this.state.ar) return this.setState({ dark, ar });
+      if (scr === 'CancelConfirm' && n === 'Sell' && DROP.includes(label(a))) return this.show('Sell', { dropSale: true });
+      return this.go(n);
+    }
+    if (b) {
+      const to = (BTN[scr] || {})[label(b)];
+      if (to) { e.preventDefault(); return to[0] === '!' ? this.say(to.slice(1)) : this.show(to, scr === 'SellEmpty' ? { cart: true } : {}); }
+      return this.pick(b);
+    }
+    if (scr === 'SellEmpty' && el.closest('article')) this.show('Sell', { cart: true });
+  }
+  renderVals() {
+    const { scr, ar, dark, cust, disc, pay, pin, prev, mode, dirn, taps, dot, hits, msg } = this.state, on = {}, lay = {};
+    NAMES.forEach((n) => { on[n] = n === scr || n === prev; lay[n] = 'lay ' + (n === scr ? 'in ' : 'out ') + mode; });
+    const sx = (v) => {
+      if (typeof v !== 'string') return v;
+      if (/Change 17\.50|الباقي 17\.50/.test(v)) {
+        if (pay === 'card') v = v.replace('Cash · Change 17.50', 'Card').replace('نقدًا · الباقي 17.50', 'بطاقة');
+        if (pay === 'multi') v = v.replace('Cash · Change 17.50', 'Cash + card').replace('نقدًا · الباقي 17.50', 'نقدًا + بطاقة');
+      }
+      return disc ? v.replace(/82\.50/g, '74.25').replace(/17\.50/g, '25.75').replace(/32\.50/g, '24.25') : v;
+    };
+    return { on, lay, taps, dotOn: true, dotCls: 'tapdot p' + hits % 2, dotAt: dot ? 'translate(' + dot[0] + 'px,' + dot[1] + 'px)' : 'translate(195px,640px)', dotOp: dot ? 1 : 0, ar, dark, cust, disc, pin, sx, tap: (e) => this.tap(e), cls: 'pv' + (dark ? ' dk' : ''), side: (ar ? -22 : 22) * dirn + 'px', dir: ar ? 'rtl' : 'ltr', hasMsg: !!msg, msg: msg ? MSG[msg][ar ? 1 : 0] : '' };
+  }
+}
+</script>
+</body>
+</html>

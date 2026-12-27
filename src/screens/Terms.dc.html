@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terms and conditions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Riyal Sign';src:url(/_blob/aa57810588f5cdebd717ae5313ec2d82) format('woff');font-weight:100 900;unicode-range:U+20C1}body{margin:0}</style>
+</helmet>
+<div dir="{{ dir }}" lang="{{ lang }}" style="width:390px;height:844px;box-sizing:border-box;background:var(--bg,#F4F7F8);color:var(--ink,#101828);font-family:'IBM Plex Sans Arabic','Riyal Sign',system-ui,sans-serif;position:relative;overflow:hidden;">
+<div style="height:100%;display:flex;flex-direction:column"><header style="padding:14px 16px;display:flex;align-items:center;gap:12px"><a href="{{ go.more }}" aria-label="{{ t.back }}" style="width:44px;height:44px;flex:none;border-radius:14px;background:var(--card,#FFFFFF);border:1px solid var(--line,#E4E7EC);box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--ink,#101828);text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ arrow }}"/></svg></a><h1 style="margin:0;font-size:20px;font-weight:700">{{ t.title }}</h1></header><main style="flex:1;min-height:0;overflow:hidden;padding:0 16px"><div style="background:var(--card,#FFFFFF);border:1px solid var(--line,#E4E7EC);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:var(--muted,#525C6C)">{{ t.upd }}</span><h2 style="margin:6px 0 0;font-size:16px;font-weight:700">{{ t.h1 }}</h2><p style="margin:0;font-size:14px;line-height:22px;color:var(--muted,#525C6C)">{{ t.p1 }}</p><h2 style="margin:6px 0 0;font-size:16px;font-weight:700">{{ t.h2 }}</h2><p style="margin:0;font-size:14px;line-height:22px;color:var(--muted,#525C6C)">{{ t.p2 }}</p><h2 style="margin:6px 0 0;font-size:16px;font-weight:700">{{ t.h3 }}</h2><p style="margin:0;font-size:14px;line-height:22px;color:var(--muted,#525C6C)">{{ t.p3 }}</p><h2 style="margin:6px 0 0;font-size:16px;font-weight:700">{{ t.h4 }}</h2><p style="margin:0;font-size:14px;line-height:22px;color:var(--muted,#525C6C)">{{ t.p4 }}</p></div></main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ar":{"editor":"boolean","default":false,"section":"Language"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ar = this.props.ar === true || this.props.ar === 'true';
+    const dark = this.props.dark === true || this.props.dark === 'true';
+    const f = (n) => n + (ar ? 'Ar' : '') + (dark ? 'Dark' : '') + '.dc.html';
+    const t = ar ? {"cancelBtn": "إلغاء", "tabSell": "بيع جديد", "tabInv": "الفواتير والمرتجعات", "scanRc": "مسح رمز الإيصال", "back": "رجوع", "less": "إنقاص", "more": "زيادة", "sar": "⃁", "close": "إغلاق", "title": "الشروط والأحكام", "upd": "آخر تحديث 1 ديسمبر 2026", "h1": "1. استخدام BeERP", "p1": "BeERP مرخّص لشركتك لتسجيل المبيعات والمشتريات والمخزون. يسجّل كل مستخدم الدخول برمز شخصي ويكون مسؤولًا عن الفواتير التي تُنشأ به.", "h2": "2. الفواتير وضريبة القيمة المضافة", "p2": "تصدر الفواتير كفواتير ضريبية مبسطة وتُرفع وفق قواعد الفوترة الإلكترونية لهيئة الزكاة والضريبة والجمارك. تحمل النسخ المطبوعة والمشاركة رمز QR نفسه.", "h3": "3. البيانات والخصوصية", "p3": "تُحفظ بيانات العملاء التي تضيفها في حساب شركتك فقط ولا تُشارك مع أي طرف ثالث دون موافقتك.", "h4": "4. الدعم", "p4": "للمساعدة، تواصل مع دعم BeERP من صفحة تواصل معنا."} : {"cancelBtn": "Cancel", "tabSell": "New sale", "tabInv": "Invoices & returns", "scanRc": "Scan receipt QR", "back": "Back", "less": "Decrease", "more": "Increase", "sar": "⃁", "close": "Close", "title": "Terms and conditions", "upd": "Last updated 1 Dec 2026", "h1": "1. Using BeERP", "p1": "BeERP is licensed to your company for recording sales, purchases and stock. Each user signs in with a personal PIN and is responsible for the invoices created under it.", "h2": "2. Invoices and VAT", "p2": "Invoices are issued as simplified tax invoices and reported according to ZATCA e-invoicing rules. Printed and shared copies carry the same QR code.", "h3": "3. Data and privacy", "p3": "Customer details you add are stored in your company account only and are never shared with third parties without your consent.", "h4": "4. Support", "p4": "For help, contact BeERP support from the Contact us page."};
+
+    return { t, ar, dark, dir: ar ? 'rtl' : 'ltr', lang: ar ? 'ar' : 'en', arrow: ar ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6', chevr: ar ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6', logoTeal: dark ? '/_blob/d55f4f981786671c4c884826b9843661' : '/_blob/059d4e03fbfcda1f0d3bf28eab0f1bfd', logoSand: '/_blob/d55f4f981786671c4c884826b9843661', logoInk: '/_blob/059d4e03fbfcda1f0d3bf28eab0f1bfd', go: { methodsDisc: f('MethodsDisc'), cancelSale: f('CancelConfirm'), shiftClose: f('CloseShiftTotal'), payCust: f('PayCustomer'), methodsCust: f('MethodsCust'), sell: f('Sell'), cart: f('Cart'), item: f('CartItem'), cartMore: f('CartMore'), disc: f('Discount'), cash: f('CashPay'), methods: f('Methods'), customer: f('Customer'), addClient: f('AddClient'), multi: f('Multi'), printing: f('Printing'), done: f('Done'), invoices: f('Invoices'), invoice: f('Invoice'), ret: f('Return'), more: f('More'), terms: f('Terms'), contact: f('Contact'), invDate: f('InvoicesDate'), main: f('Main'), splash: f('Splash'), printers: f('Printers'), pscan: f('PrinterScan'), pconn: f('PrinterConnected'), ptest: f('PrinterTest'), plogs: f('PrinterLogs'), device: f('Device') } };
+  }
+}
+</script>
+</body>
+</html>
