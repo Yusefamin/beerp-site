@@ -24,10 +24,9 @@
 .lay.out.close section[role=dialog]{animation:mvDown .3s cubic-bezier(.5,0,.8,.4) forwards}
 .lay.out.close div:has(+section[role=dialog]){animation:mvGone .3s ease-in forwards}
 .lay.out.close div:has(+div+section[role=dialog]){visibility:hidden}
-.lay.in.swap{animation:mvFade .2s ease-out}
 .lay.in.swap section[role=dialog]{animation:mvRise .32s cubic-bezier(.22,.9,.3,1)}
-.lay.in.tab{animation:mvFade .24s ease-out}
-.lay.in.tab main{animation:mvSide .34s cubic-bezier(.22,.9,.3,1)}
+.lay.in.swap section[role=dialog]>*{animation:mvFade .26s ease-out}
+.lay.in.tab main{animation:mvSide .34s cubic-bezier(.22,.9,.3,1),mvFade .26s ease-out}
 .pv a,.pv button,.pv label,.pv summary,.pv article{-webkit-tap-highlight-color:transparent}@media (prefers-reduced-motion:reduce){.lay,.lay *{animation-duration:.01ms!important}}</style>
 </helmet>
 <div class="{{ cls }}" onClickCapture="{{ tap }}" style="--d:{{ side }};width:390px;height:844px;position:relative;overflow:hidden;background:#012A31;font-family:'IBM Plex Sans Arabic','Riyal Sign',system-ui,sans-serif">
